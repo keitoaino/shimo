@@ -1,0 +1,27 @@
+{
+  "name": "shimo-design",
+  "version": "1.0.0",
+  "description": "Shimo design system: tokens, CSS components, icons, a Swift package and a Home Assistant theme from one source.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keitoaino/shimo.git"
+  },
+  "files": ["dist", "icons", "src", "docs"],
+  "style": "dist/shimo.css",
+  "exports": {
+    "./shimo.css": "./dist/shimo.css",
+    "./tokens.json": "./src/tokens.json",
+    "./tokens.dtcg.json": "./dist/tokens.dtcg.json",
+    "./icons.json": "./icons/icons.json",
+    "./icons/*": "./icons/svg/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/generate.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

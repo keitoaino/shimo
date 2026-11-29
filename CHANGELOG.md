@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0 — 2026-11-29
+
+First release.
+
+- Tokens: light and dark colors (cool neutrals, frost, tint, accent, status, energy, chart, map, media), type scale on the system font, spacing, radius, shadows, frost blur, layout and animation.
+- Web: `dist/shimo.css` with `--sh-*` custom properties and component classes: button (all states), text field, select, menu, checkbox, radio, slider, switch, segmented control, action tile, frost card and panel, media card, dialog, bottom sheet, banner, toast, skeleton, status badge, level bar, icon animations, empty state, tab bar, inset list, charts, map layers.
+- Swift package `Shimo`: palette, spacing, radius, typography, layout, motion, `.shimoFrost()`, `.shimoPanel()`, `ShimoTextFieldStyle`, `ShimoFrostTexture`.
+- Home Assistant theme `Shimo` with a card-mod floating tab bar.
+- 39 line icons with SF Symbol and `mdi:` equivalents.

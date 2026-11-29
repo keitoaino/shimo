@@ -1,0 +1,385 @@
+# Shimo — Home Assistant theme. Generated from tokens.json; do not edit by hand.
+# Needs card-mod (HACS) for the floating tab bar and focus rules; everything else is plain theme variables.
+# Install: copy to /config/themes/, make sure configuration.yaml has
+#   frontend:
+#     themes: !include_dir_merge_named themes
+# then call frontend.reload_themes and pick "Shimo" in your profile.
+Shimo:
+    card-mod-theme: "Shimo"
+    ha-card-border-radius: "12px"
+    ha-card-border-width: "1px"
+    ha-card-backdrop-filter: "blur(16px) saturate(1.5)"
+    ha-dialog-border-radius: "16px"
+    ha-button-border-radius: "10px"
+    wa-focus-ring: "none"
+    ha-color-focus: "transparent"
+    shadow-focus: "0 0 0 0 transparent"
+    ha-font-family-body: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+    ha-font-family-heading: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+    paper-font-body1_-_font-family: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+    energy-solar-color: "#ff9f0a"
+    energy-grid-consumption-color: "#7d7aff"
+    energy-grid-return-color: "#bf5af2"
+    energy-battery-in-color: "#2e7fa8"
+    energy-battery-out-color: "#64d2ff"
+    sh-space-2: "2px"
+    sh-space-4: "4px"
+    sh-space-6: "6px"
+    sh-space-8: "8px"
+    sh-space-10: "10px"
+    sh-space-12: "12px"
+    sh-space-14: "14px"
+    sh-space-24: "24px"
+    sh-radius-xs: "2px"
+    sh-radius-sm: "4px"
+    sh-radius-md: "6px"
+    sh-radius-lg: "10px"
+    sh-radius-xl: "12px"
+    sh-radius-2xl: "16px"
+    sh-radius-pill: "999px"
+    sh-radius-round: "50%"
+    sh-frost-blur: "16px"
+    sh-frost-saturate: "1.5"
+    sh-panel-width: "360px"
+    sh-control-height: "32px"
+    sh-control-height-touch: "44px"
+    sh-tabbar-height: "66px"
+    sh-breakpoint-compact: "820px"
+    sh-view-bottom-padding: "112px"
+    sh-animation-duration: "800ms"
+    sh-animation-easing: "cubic-bezier(.4, 0, .2, 1)"
+    sh-transition-color: "300ms"
+    sh-font-sans: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+    sh-font-mono: 'ui-monospace, "SF Mono", Menlo, Monaco, "Lucida Console", monospace'
+    card-mod-root: |
+      *:focus,
+      *:focus-visible {
+        outline: none !important;
+      }
+      .header {
+        top: auto !important;
+        bottom: max(8px, calc(env(safe-area-inset-bottom) - 12px)) !important;
+        height: auto !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        pointer-events: none;
+        display: flex !important;
+        justify-content: center;
+        z-index: 6;
+      }
+      .toolbar {
+        pointer-events: auto;
+        width: auto !important;
+        height: 66px !important;
+        padding: 6px !important;
+        margin: 0 !important;
+        gap: 4px;
+        box-sizing: border-box;
+        border-radius: 33px;
+        background: var(--ha-card-background);
+        -webkit-backdrop-filter: blur(16px) saturate(1.5);
+        backdrop-filter: blur(16px) saturate(1.5);
+        border: 1px solid var(--ha-card-border-color);
+        box-shadow: var(--ha-card-box-shadow);
+      }
+      .action-items,
+      ha-menu-button {
+        display: none !important;
+      }
+      #view {
+        padding-top: env(safe-area-inset-top, 0px) !important;
+        padding-bottom: 112px !important;
+      }
+      ha-tab-group {
+        --indicator-color: transparent;
+        --track-color: transparent;
+        --track-width: 0px;
+        margin: 0 !important;
+        flex: none !important;
+        align-self: center !important;
+      }
+      ha-tab-group,
+      ha-tab-group::part(nav),
+      ha-tab-group::part(tabs) {
+        height: 52px !important;
+      }
+      ha-tab-group-tab {
+        --ha-tab-text-color: var(--secondary-text-color);
+        --ha-tab-active-text-color: var(--primary-color);
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        height: 52px !important;
+        min-width: 68px;
+        padding: 0 12px;
+        box-sizing: border-box;
+        border-radius: 26px;
+        transition: background 0.2s;
+        color: var(--ha-tab-text-color);
+        cursor: pointer !important;
+      }
+      ha-tab-group-tab.hide-tab {
+        display: none !important;
+      }
+      ha-tab-group-tab::part(base) {
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        cursor: pointer !important;
+      }
+      ha-tab-group-tab[active] {
+        background: var(--sh-fill-strong);
+        color: var(--ha-tab-active-text-color);
+      }
+      ha-tab-group-tab::after {
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 0.1px;
+        pointer-events: none;
+      }
+      ha-tab-group-tab[data-path="home"]::after { content: "Home"; }
+      ha-tab-group-tab[data-path="energy"]::after { content: "Energy"; }
+      ha-tab-group-tab[data-path="settings"]::after { content: "Settings"; }
+      
+    card-mod-view: |
+      *:focus,
+      *:focus-visible {
+        outline: none !important;
+      }
+      
+    card-mod-card: |
+      *:focus,
+      *:focus-visible {
+        outline: none !important;
+      }
+      
+    card-mod-more-info: |
+      *:focus,
+      *:focus-visible {
+        outline: none !important;
+      }
+      
+    card-mod-sidebar: |
+      *:focus,
+      *:focus-visible {
+        outline: none !important;
+      }
+      
+    modes:
+      light:
+        # Home Assistant variables
+        primary-color: "#007aff"
+        accent-color: "#f08c00"
+        primary-text-color: "#18202a"
+        secondary-text-color: "#66717f"
+        disabled-text-color: "rgba(102, 113, 127, 0.45)"
+        divider-color: "#e0e6ed"
+        state-icon-color: "#66717f"
+        state-icon-active-color: "#f08c00"
+        lovelace-background: "#f2f5f8"
+        primary-background-color: "#f2f5f8"
+        secondary-background-color: "#ffffff"
+        ha-card-background: "rgba(255, 255, 255, 0.74)"
+        card-background-color: "#ffffff"
+        mdc-theme-surface: "#ffffff"
+        ha-dialog-surface-background: "#ffffff"
+        wa-color-surface-raised: "#ffffff"
+        ha-card-border-color: "rgba(24, 32, 42, 0.09)"
+        ha-card-box-shadow: "0 8px 28px rgba(0, 0, 0, 0.14)"
+        app-header-background-color: "#f2f5f8"
+        app-header-text-color: "#18202a"
+        sidebar-background-color: "#f2f5f8"
+        sidebar-text-color: "#66717f"
+        sidebar-selected-text-color: "#18202a"
+        sidebar-selected-icon-color: "#18202a"
+        success-color: "#2f9e44"
+        warning-color: "#f08c00"
+        error-color: "#e03131"
+        switch-checked-color: "#34c759"
+        switch-checked-track-color: "#34c759"
+        ha-switch-checked-background-color: "#34c759"
+        ha-switch-checked-border-color: "#34c759"
+        ha-switch-checked-background-color-hover: "#34c759"
+        ha-switch-checked-border-color-hover: "#34c759"
+        ha-switch-checked-thumb-background-color: "#ffffff"
+        ha-switch-checked-thumb-border-color: "#ffffff"
+        ha-switch-checked-thumb-background-color-hover: "#ffffff"
+        ha-switch-checked-thumb-border-color-hover: "#ffffff"
+        input-fill-color: "rgba(120, 135, 155, 0.12)"
+        input-disabled-fill-color: "rgba(120, 135, 155, 0.12)"
+        input-ink-color: "#18202a"
+        input-label-ink-color: "#66717f"
+        input-disabled-ink-color: "rgba(102, 113, 127, 0.45)"
+        input-idle-line-color: "transparent"
+        input-hover-line-color: "transparent"
+        input-outlined-idle-border-color: "rgba(24, 32, 42, 0.09)"
+        input-outlined-hover-border-color: "rgba(120, 135, 155, 0.22)"
+        input-dropdown-icon-color: "#66717f"
+        slider-color: "#007aff"
+        slider-bar-color: "rgba(24, 32, 42, 0.18)"
+        mdc-theme-primary: "#007aff"
+        # Shimo tokens for custom cards: var(--sh-frost) etc.
+        sh-background: "#f2f5f8"
+        sh-panel: "#ffffff"
+        sh-frost: "rgba(255, 255, 255, 0.74)"
+        sh-frost-line: "rgba(24, 32, 42, 0.09)"
+        sh-line: "#e0e6ed"
+        sh-fill: "rgba(120, 135, 155, 0.12)"
+        sh-fill-strong: "rgba(120, 135, 155, 0.22)"
+        sh-idle: "rgba(120, 135, 155, 0.55)"
+        sh-frost-dot: "rgba(120, 135, 155, 0.30)"
+        sh-scrim: "rgba(16, 21, 27, 0.32)"
+        sh-ink: "#18202a"
+        sh-muted: "#66717f"
+        sh-disabled: "rgba(102, 113, 127, 0.45)"
+        sh-tint: "#007aff"
+        sh-tint-wash: "rgba(0, 122, 255, 0.12)"
+        sh-accent: "#f08c00"
+        sh-switch-on: "#34c759"
+        sh-slider-track: "rgba(24, 32, 42, 0.18)"
+        sh-live: "#2f9e44"
+        sh-alert: "#e03131"
+        sh-warning: "#f08c00"
+        sh-track: "#c2255c"
+        sh-alert-wash: "rgba(224, 49, 49, 0.14)"
+        sh-warning-wash: "rgba(240, 140, 0, 0.18)"
+        sh-live-wash: "rgba(47, 158, 68, 0.12)"
+        sh-level-low: "#ff453a"
+        sh-level-mid: "#ffd60a"
+        sh-level-high: "#30d158"
+        sh-map-sea: "#f9fafb"
+        sh-map-outline: "#495057"
+        sh-map-outside: "rgba(33, 37, 41, 0.18)"
+        sh-map-region-alert: "rgba(224, 49, 49, 0.20)"
+        sh-map-region-warning: "rgba(240, 140, 0, 0.20)"
+        sh-energy-solar: "#ff9f0a"
+        sh-energy-grid: "#7d7aff"
+        sh-energy-grid-return: "#bf5af2"
+        sh-energy-battery-in: "#2e7fa8"
+        sh-energy-battery-out: "#64d2ff"
+        sh-media-scrim: "rgba(0, 0, 0, 0.65)"
+        sh-on-media: "#ffffff"
+        sh-on-media-muted: "rgba(255, 255, 255, 0.70)"
+        sh-on-media-faint: "rgba(255, 255, 255, 0.45)"
+        sh-motion-glow: "rgba(255, 214, 10, 0.55)"
+        sh-ember-low: "#ff9800"
+        sh-ember-high: "#ff5a1f"
+        sh-chart-1: "#ff9f0a"
+        sh-chart-2: "#7d7aff"
+        sh-chart-3: "#64d2ff"
+        sh-chart-4: "#bf5af2"
+        sh-chart-5: "#2e7fa8"
+        sh-shadow-float: "0 8px 28px rgba(0, 0, 0, 0.14)"
+        sh-shadow-ring: "0 0 0 1px #e0e6ed"
+        sh-shadow-raised: "0 1px 3px rgba(0, 0, 0, 0.15)"
+      dark:
+        # Home Assistant variables
+        primary-color: "#0a84ff"
+        accent-color: "#f08c00"
+        primary-text-color: "#e4e9ef"
+        secondary-text-color: "#97a3b1"
+        disabled-text-color: "rgba(151, 163, 177, 0.45)"
+        divider-color: "rgba(228, 233, 239, 0.10)"
+        state-icon-color: "#97a3b1"
+        state-icon-active-color: "#f08c00"
+        lovelace-background: "#10151b"
+        primary-background-color: "#10151b"
+        secondary-background-color: "#19202a"
+        ha-card-background: "rgba(25, 32, 42, 0.72)"
+        card-background-color: "#19202a"
+        mdc-theme-surface: "#19202a"
+        ha-dialog-surface-background: "#19202a"
+        wa-color-surface-raised: "#19202a"
+        ha-card-border-color: "rgba(228, 233, 239, 0.10)"
+        ha-card-box-shadow: "0 8px 28px rgba(0, 0, 0, 0.40)"
+        app-header-background-color: "#10151b"
+        app-header-text-color: "#e4e9ef"
+        sidebar-background-color: "#10151b"
+        sidebar-text-color: "#97a3b1"
+        sidebar-selected-text-color: "#e4e9ef"
+        sidebar-selected-icon-color: "#e4e9ef"
+        success-color: "#51cf66"
+        warning-color: "#ffa94d"
+        error-color: "#ff4d4d"
+        switch-checked-color: "#30d158"
+        switch-checked-track-color: "#30d158"
+        ha-switch-checked-background-color: "#30d158"
+        ha-switch-checked-border-color: "#30d158"
+        ha-switch-checked-background-color-hover: "#30d158"
+        ha-switch-checked-border-color-hover: "#30d158"
+        ha-switch-checked-thumb-background-color: "#ffffff"
+        ha-switch-checked-thumb-border-color: "#ffffff"
+        ha-switch-checked-thumb-background-color-hover: "#ffffff"
+        ha-switch-checked-thumb-border-color-hover: "#ffffff"
+        input-fill-color: "rgba(120, 135, 155, 0.12)"
+        input-disabled-fill-color: "rgba(120, 135, 155, 0.12)"
+        input-ink-color: "#e4e9ef"
+        input-label-ink-color: "#97a3b1"
+        input-disabled-ink-color: "rgba(151, 163, 177, 0.45)"
+        input-idle-line-color: "transparent"
+        input-hover-line-color: "transparent"
+        input-outlined-idle-border-color: "rgba(228, 233, 239, 0.10)"
+        input-outlined-hover-border-color: "rgba(120, 135, 155, 0.22)"
+        input-dropdown-icon-color: "#97a3b1"
+        slider-color: "#0a84ff"
+        slider-bar-color: "rgba(228, 233, 239, 0.18)"
+        mdc-theme-primary: "#0a84ff"
+        # Shimo tokens for custom cards: var(--sh-frost) etc.
+        sh-background: "#10151b"
+        sh-panel: "#19202a"
+        sh-frost: "rgba(25, 32, 42, 0.72)"
+        sh-frost-line: "rgba(228, 233, 239, 0.10)"
+        sh-line: "#27303b"
+        sh-fill: "rgba(120, 135, 155, 0.12)"
+        sh-fill-strong: "rgba(120, 135, 155, 0.22)"
+        sh-idle: "rgba(120, 135, 155, 0.55)"
+        sh-frost-dot: "rgba(151, 163, 177, 0.22)"
+        sh-scrim: "rgba(16, 21, 27, 0.60)"
+        sh-ink: "#e4e9ef"
+        sh-muted: "#97a3b1"
+        sh-disabled: "rgba(151, 163, 177, 0.45)"
+        sh-tint: "#0a84ff"
+        sh-tint-wash: "rgba(10, 132, 255, 0.18)"
+        sh-accent: "#f08c00"
+        sh-switch-on: "#30d158"
+        sh-slider-track: "rgba(228, 233, 239, 0.18)"
+        sh-live: "#51cf66"
+        sh-alert: "#ff4d4d"
+        sh-warning: "#ffa94d"
+        sh-track: "#f783ac"
+        sh-alert-wash: "rgba(255, 77, 77, 0.14)"
+        sh-warning-wash: "rgba(255, 169, 77, 0.18)"
+        sh-live-wash: "rgba(81, 207, 102, 0.12)"
+        sh-level-low: "#ff453a"
+        sh-level-mid: "#ffd60a"
+        sh-level-high: "#30d158"
+        sh-map-sea: "#1f3232"
+        sh-map-outline: "#ced4da"
+        sh-map-outside: "rgba(0, 0, 0, 0.40)"
+        sh-map-region-alert: "rgba(255, 77, 77, 0.35)"
+        sh-map-region-warning: "rgba(255, 169, 77, 0.35)"
+        sh-energy-solar: "#ff9f0a"
+        sh-energy-grid: "#7d7aff"
+        sh-energy-grid-return: "#bf5af2"
+        sh-energy-battery-in: "#2e7fa8"
+        sh-energy-battery-out: "#64d2ff"
+        sh-media-scrim: "rgba(0, 0, 0, 0.65)"
+        sh-on-media: "#ffffff"
+        sh-on-media-muted: "rgba(255, 255, 255, 0.70)"
+        sh-on-media-faint: "rgba(255, 255, 255, 0.45)"
+        sh-motion-glow: "rgba(255, 214, 10, 0.55)"
+        sh-ember-low: "#ff9800"
+        sh-ember-high: "#ff5a1f"
+        sh-chart-1: "#ff9f0a"
+        sh-chart-2: "#7d7aff"
+        sh-chart-3: "#64d2ff"
+        sh-chart-4: "#bf5af2"
+        sh-chart-5: "#2e7fa8"
+        sh-shadow-float: "0 8px 28px rgba(0, 0, 0, 0.40)"
+        sh-shadow-ring: "0 0 0 1px #27303b"
+        sh-shadow-raised: "0 1px 3px rgba(0, 0, 0, 0.40)"

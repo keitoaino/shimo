@@ -1,0 +1,741 @@
+{
+  "$description": "Shimo, generated from tokens.json",
+  "light": {
+    "color": {
+      "background": {
+        "$type": "color",
+        "$value": "#f2f5f8",
+        "$description": "Page and window background behind everything: the map canvas edges, the HA view background, the macOS window body, the iOS grouped-list background."
+      },
+      "panel": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Opaque surface: dialogs, more-info popups, sheets, menus (mdc-theme-surface, ha-dialog-surface-background, wa-color-surface-raised), and card-background-color. Popups are never frost, so their content stays readable."
+      },
+      "frost": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.74)",
+        "$description": "Translucent surfaces over content: cards (HA ha-card-background), the floating tab bar, side panels, toolbars. Always with backdrop blur (frost-blur, frost-saturate), a frost-line border and shadow-float. Falls back to panel with reduced transparency."
+      },
+      "frost-line": {
+        "$type": "color",
+        "$value": "rgba(24, 32, 42, 0.09)",
+        "$description": "1px hairline border around frost surfaces, so they separate from busy content (maps, photos) without a heavy shadow."
+      },
+      "line": {
+        "$type": "color",
+        "$value": "#e0e6ed",
+        "$description": "Opaque dividers between list rows and table rules (HA divider-color in light; HA dark uses frost-line for dividers)."
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "rgba(120, 135, 155, 0.12)",
+        "$description": "Cool blue-gray that works in both themes: segmented-control track, secondary buttons, icon discs, inactive tiles, empty bar tracks."
+      },
+      "fill-strong": {
+        "$type": "color",
+        "$value": "rgba(120, 135, 155, 0.22)",
+        "$description": "Selected or pressed neutral: the active tab pill in the floating tab bar, pressed tiles, bar tracks on frost."
+      },
+      "idle": {
+        "$type": "color",
+        "$value": "rgba(120, 135, 155, 0.55)",
+        "$description": "Idle segments in energy rings and bars (no flow), placeholder icons."
+      },
+      "frost-dot": {
+        "$type": "color",
+        "$value": "rgba(120, 135, 155, 0.30)",
+        "$description": "The frost texture: 2px dots on a space-24 grid, faded out toward the edges, behind empty states only. Never behind text-heavy content."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "rgba(16, 21, 27, 0.32)",
+        "$description": "Backdrop behind modal dialogs and sheets. Lighter in the light theme."
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#18202a",
+        "$description": "Primary text and icons on background, panel and frost (13:1 or better). HA primary-text-color."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#66717f",
+        "$description": "Secondary text and resting icons: meta lines, notes, units, inactive tab labels, section headings (HA secondary-text-color, state-icon-color, sidebar-text-color). 5.0:1 on panel and 4.5:1 on background in light; 6.4:1 or better in dark."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "rgba(102, 113, 127, 0.45)",
+        "$description": "Disabled text and controls (muted at 45%, HA disabled-text-color)."
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "#007aff",
+        "$description": "The interactive color (Apple system blue): selected tab icon and label, sliders, links, primary buttons, selection (HA primary-color, slider-color, mdc-theme-primary). FLAG: white text on it is 4.0:1 light and 3.6:1 dark, the same as iOS; keep labels on it 13px semibold or larger."
+      },
+      "tint-wash": {
+        "$type": "color",
+        "$value": "rgba(0, 122, 255, 0.12)",
+        "$description": "Background of info banners and selected rows (tint at 12 to 18%). Text on it stays ink."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#f08c00",
+        "$description": "HA accent-color and state-icon-active-color: active state icons (light on, heating, door open), highlights. Graphics and icons; 2.5:1 on light panel, so never orange text on white."
+      },
+      "switch-on": {
+        "$type": "color",
+        "$value": "#34c759",
+        "$description": "Switch track when on (Apple system green, HA ha-switch-checked-*). Knob stays white. 2.2:1 against light panel, the iOS standard; the knob position carries the state."
+      },
+      "slider-track": {
+        "$type": "color",
+        "$value": "rgba(24, 32, 42, 0.18)",
+        "$description": "Unfilled part of sliders (HA slider-bar-color)."
+      },
+      "live": {
+        "$type": "color",
+        "$value": "#2f9e44",
+        "$description": "Positive / healthy state dots and badges: live feed, connected, complete. Graphics and icons; pair with a word."
+      },
+      "alert": {
+        "$type": "color",
+        "$value": "#e03131",
+        "$description": "Error and threat states: alert badges, failed jobs, grid offline, destructive buttons."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#f08c00",
+        "$description": "Partial / attention states: partial warning, low battery, stalled job. FLAG: 2.5:1 on light panel, so always pair it with its wash background and ink text, never orange text on white."
+      },
+      "track": {
+        "$type": "color",
+        "$value": "#c2255c",
+        "$description": "Paths and trails over maps or charts: tracks, history lines. Distinct from accent by lightness as well as hue."
+      },
+      "alert-wash": {
+        "$type": "color",
+        "$value": "rgba(224, 49, 49, 0.14)",
+        "$description": "Background of alert badges and rows (alert at 14%). Text on it stays ink."
+      },
+      "warning-wash": {
+        "$type": "color",
+        "$value": "rgba(240, 140, 0, 0.18)",
+        "$description": "Background of warning badges (warning at 18%). Text on it stays ink."
+      },
+      "live-wash": {
+        "$type": "color",
+        "$value": "rgba(47, 158, 68, 0.12)",
+        "$description": "Background of positive badges and 'on' action tiles (live at 12%)."
+      },
+      "level-low": {
+        "$type": "color",
+        "$value": "#ff453a",
+        "$description": "Level scale, empty end: battery, signal, fill bars at 0. Bars blend low to mid to high by value; thresholds per card."
+      },
+      "level-mid": {
+        "$type": "color",
+        "$value": "#ffd60a",
+        "$description": "Level scale midpoint (35% by default)."
+      },
+      "level-high": {
+        "$type": "color",
+        "$value": "#30d158",
+        "$description": "Level scale, healthy end (70% and above by default)."
+      },
+      "map-sea": {
+        "$type": "color",
+        "$value": "#f9fafb",
+        "$description": "Map water and empty map ground."
+      },
+      "map-outline": {
+        "$type": "color",
+        "$value": "#495057",
+        "$description": "Region borders on maps."
+      },
+      "map-outside": {
+        "$type": "color",
+        "$value": "rgba(33, 37, 41, 0.18)",
+        "$description": "Dimming veil over map areas outside the region of interest."
+      },
+      "map-region-alert": {
+        "$type": "color",
+        "$value": "rgba(224, 49, 49, 0.20)",
+        "$description": "Fill of map regions under an alert (alert at 20% light, 35% dark, no stroke). Stronger in dark so it survives the dark map."
+      },
+      "map-region-warning": {
+        "$type": "color",
+        "$value": "rgba(240, 140, 0, 0.20)",
+        "$description": "Fill of map regions under a partial warning (warning at 20% / 35%, no stroke)."
+      },
+      "energy-solar": {
+        "$type": "color",
+        "$value": "#ff9f0a",
+        "$description": "Solar production: energy ring, PV string bars and chips (HA energy-solar-color, Apple orange). FLAG: 2.1:1 on light panel; graphics only, values stay ink."
+      },
+      "energy-grid": {
+        "$type": "color",
+        "$value": "#7d7aff",
+        "$description": "Grid import (HA energy-grid-consumption-color, Apple indigo)."
+      },
+      "energy-grid-return": {
+        "$type": "color",
+        "$value": "#bf5af2",
+        "$description": "Grid export (HA energy-grid-return-color, Apple purple)."
+      },
+      "energy-battery-in": {
+        "$type": "color",
+        "$value": "#2e7fa8",
+        "$description": "Battery charging (HA energy-battery-in-color, deep blue)."
+      },
+      "energy-battery-out": {
+        "$type": "color",
+        "$value": "#64d2ff",
+        "$description": "Battery discharging (HA energy-battery-out-color, Apple cyan). FLAG: 1.7:1 on light panel; graphics only."
+      },
+      "media-scrim": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.65)",
+        "$description": "Bottom fade behind text on photos and camera images: transparent at the top to this at the bottom edge. The one place Shimo uses a gradient, because it keeps white text readable on any picture."
+      },
+      "on-media": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Primary text and active icons on photos (over media-scrim), in both themes."
+      },
+      "on-media-muted": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.70)",
+        "$description": "Secondary text and resting icons on photos."
+      },
+      "on-media-faint": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.45)",
+        "$description": "Unimportant icons on photos (sensors that are off)."
+      },
+      "motion-glow": {
+        "$type": "color",
+        "$value": "rgba(255, 214, 10, 0.55)",
+        "$description": "Highlight on a camera or room card while motion is detected: a 2px inset edge plus a soft inner glow, fading in and out over 600ms. Same yellow as level-mid."
+      },
+      "ember-low": {
+        "$type": "color",
+        "$value": "#ff9800",
+        "$description": "Heating icon animation, calm end (the flame when heating is on)."
+      },
+      "ember-high": {
+        "$type": "color",
+        "$value": "#ff5a1f",
+        "$description": "Heating icon animation, hot end; the flame pulses between ember-low and ember-high with a soft glow."
+      },
+      "chart-1": {
+        "$type": "color",
+        "$value": "#ff9f0a",
+        "$description": "Chart series 1 (first series). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      },
+      "chart-2": {
+        "$type": "color",
+        "$value": "#7d7aff",
+        "$description": "Chart series 2 (second). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      },
+      "chart-3": {
+        "$type": "color",
+        "$value": "#64d2ff",
+        "$description": "Chart series 3 (third). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      },
+      "chart-4": {
+        "$type": "color",
+        "$value": "#bf5af2",
+        "$description": "Chart series 4 (fourth). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      },
+      "chart-5": {
+        "$type": "color",
+        "$value": "#2e7fa8",
+        "$description": "Chart series 5 (fifth). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      }
+    },
+    "shadow": {
+      "shadow-float": {
+        "$type": "shadow",
+        "$value": "0 8px 28px rgba(0, 0, 0, 0.14)",
+        "$description": "The only elevation: frost cards, the floating tab bar, dialogs (HA ha-card-box-shadow)."
+      },
+      "shadow-ring": {
+        "$type": "shadow",
+        "$value": "0 0 0 1px #e0e6ed",
+        "$description": "1px outline that does not affect layout: opaque cards on background, selected segment."
+      },
+      "shadow-raised": {
+        "$type": "shadow",
+        "$value": "0 1px 3px rgba(0, 0, 0, 0.15)",
+        "$description": "The small lift of a selected segment inside a segmented control or period switcher. Not for cards."
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "background": {
+        "$type": "color",
+        "$value": "#10151b",
+        "$description": "Page and window background behind everything: the map canvas edges, the HA view background, the macOS window body, the iOS grouped-list background."
+      },
+      "panel": {
+        "$type": "color",
+        "$value": "#19202a",
+        "$description": "Opaque surface: dialogs, more-info popups, sheets, menus (mdc-theme-surface, ha-dialog-surface-background, wa-color-surface-raised), and card-background-color. Popups are never frost, so their content stays readable."
+      },
+      "frost": {
+        "$type": "color",
+        "$value": "rgba(25, 32, 42, 0.72)",
+        "$description": "Translucent surfaces over content: cards (HA ha-card-background), the floating tab bar, side panels, toolbars. Always with backdrop blur (frost-blur, frost-saturate), a frost-line border and shadow-float. Falls back to panel with reduced transparency."
+      },
+      "frost-line": {
+        "$type": "color",
+        "$value": "rgba(228, 233, 239, 0.10)",
+        "$description": "1px hairline border around frost surfaces, so they separate from busy content (maps, photos) without a heavy shadow."
+      },
+      "line": {
+        "$type": "color",
+        "$value": "#27303b",
+        "$description": "Opaque dividers between list rows and table rules (HA divider-color in light; HA dark uses frost-line for dividers)."
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "rgba(120, 135, 155, 0.12)",
+        "$description": "Cool blue-gray that works in both themes: segmented-control track, secondary buttons, icon discs, inactive tiles, empty bar tracks."
+      },
+      "fill-strong": {
+        "$type": "color",
+        "$value": "rgba(120, 135, 155, 0.22)",
+        "$description": "Selected or pressed neutral: the active tab pill in the floating tab bar, pressed tiles, bar tracks on frost."
+      },
+      "idle": {
+        "$type": "color",
+        "$value": "rgba(120, 135, 155, 0.55)",
+        "$description": "Idle segments in energy rings and bars (no flow), placeholder icons."
+      },
+      "frost-dot": {
+        "$type": "color",
+        "$value": "rgba(151, 163, 177, 0.22)",
+        "$description": "The frost texture: 2px dots on a space-24 grid, faded out toward the edges, behind empty states only. Never behind text-heavy content."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "rgba(16, 21, 27, 0.60)",
+        "$description": "Backdrop behind modal dialogs and sheets. Lighter in the light theme."
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#e4e9ef",
+        "$description": "Primary text and icons on background, panel and frost (13:1 or better). HA primary-text-color."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#97a3b1",
+        "$description": "Secondary text and resting icons: meta lines, notes, units, inactive tab labels, section headings (HA secondary-text-color, state-icon-color, sidebar-text-color). 5.0:1 on panel and 4.5:1 on background in light; 6.4:1 or better in dark."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "rgba(151, 163, 177, 0.45)",
+        "$description": "Disabled text and controls (muted at 45%, HA disabled-text-color)."
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "#0a84ff",
+        "$description": "The interactive color (Apple system blue): selected tab icon and label, sliders, links, primary buttons, selection (HA primary-color, slider-color, mdc-theme-primary). FLAG: white text on it is 4.0:1 light and 3.6:1 dark, the same as iOS; keep labels on it 13px semibold or larger."
+      },
+      "tint-wash": {
+        "$type": "color",
+        "$value": "rgba(10, 132, 255, 0.18)",
+        "$description": "Background of info banners and selected rows (tint at 12 to 18%). Text on it stays ink."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#f08c00",
+        "$description": "HA accent-color and state-icon-active-color: active state icons (light on, heating, door open), highlights. Graphics and icons; 2.5:1 on light panel, so never orange text on white."
+      },
+      "switch-on": {
+        "$type": "color",
+        "$value": "#30d158",
+        "$description": "Switch track when on (Apple system green, HA ha-switch-checked-*). Knob stays white. 2.2:1 against light panel, the iOS standard; the knob position carries the state."
+      },
+      "slider-track": {
+        "$type": "color",
+        "$value": "rgba(228, 233, 239, 0.18)",
+        "$description": "Unfilled part of sliders (HA slider-bar-color)."
+      },
+      "live": {
+        "$type": "color",
+        "$value": "#51cf66",
+        "$description": "Positive / healthy state dots and badges: live feed, connected, complete. Graphics and icons; pair with a word."
+      },
+      "alert": {
+        "$type": "color",
+        "$value": "#ff4d4d",
+        "$description": "Error and threat states: alert badges, failed jobs, grid offline, destructive buttons."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#ffa94d",
+        "$description": "Partial / attention states: partial warning, low battery, stalled job. FLAG: 2.5:1 on light panel, so always pair it with its wash background and ink text, never orange text on white."
+      },
+      "track": {
+        "$type": "color",
+        "$value": "#f783ac",
+        "$description": "Paths and trails over maps or charts: tracks, history lines. Distinct from accent by lightness as well as hue."
+      },
+      "alert-wash": {
+        "$type": "color",
+        "$value": "rgba(255, 77, 77, 0.14)",
+        "$description": "Background of alert badges and rows (alert at 14%). Text on it stays ink."
+      },
+      "warning-wash": {
+        "$type": "color",
+        "$value": "rgba(255, 169, 77, 0.18)",
+        "$description": "Background of warning badges (warning at 18%). Text on it stays ink."
+      },
+      "live-wash": {
+        "$type": "color",
+        "$value": "rgba(81, 207, 102, 0.12)",
+        "$description": "Background of positive badges and 'on' action tiles (live at 12%)."
+      },
+      "level-low": {
+        "$type": "color",
+        "$value": "#ff453a",
+        "$description": "Level scale, empty end: battery, signal, fill bars at 0. Bars blend low to mid to high by value; thresholds per card."
+      },
+      "level-mid": {
+        "$type": "color",
+        "$value": "#ffd60a",
+        "$description": "Level scale midpoint (35% by default)."
+      },
+      "level-high": {
+        "$type": "color",
+        "$value": "#30d158",
+        "$description": "Level scale, healthy end (70% and above by default)."
+      },
+      "map-sea": {
+        "$type": "color",
+        "$value": "#1f3232",
+        "$description": "Map water and empty map ground."
+      },
+      "map-outline": {
+        "$type": "color",
+        "$value": "#ced4da",
+        "$description": "Region borders on maps."
+      },
+      "map-outside": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.40)",
+        "$description": "Dimming veil over map areas outside the region of interest."
+      },
+      "map-region-alert": {
+        "$type": "color",
+        "$value": "rgba(255, 77, 77, 0.35)",
+        "$description": "Fill of map regions under an alert (alert at 20% light, 35% dark, no stroke). Stronger in dark so it survives the dark map."
+      },
+      "map-region-warning": {
+        "$type": "color",
+        "$value": "rgba(255, 169, 77, 0.35)",
+        "$description": "Fill of map regions under a partial warning (warning at 20% / 35%, no stroke)."
+      },
+      "energy-solar": {
+        "$type": "color",
+        "$value": "#ff9f0a",
+        "$description": "Solar production: energy ring, PV string bars and chips (HA energy-solar-color, Apple orange). FLAG: 2.1:1 on light panel; graphics only, values stay ink."
+      },
+      "energy-grid": {
+        "$type": "color",
+        "$value": "#7d7aff",
+        "$description": "Grid import (HA energy-grid-consumption-color, Apple indigo)."
+      },
+      "energy-grid-return": {
+        "$type": "color",
+        "$value": "#bf5af2",
+        "$description": "Grid export (HA energy-grid-return-color, Apple purple)."
+      },
+      "energy-battery-in": {
+        "$type": "color",
+        "$value": "#2e7fa8",
+        "$description": "Battery charging (HA energy-battery-in-color, deep blue)."
+      },
+      "energy-battery-out": {
+        "$type": "color",
+        "$value": "#64d2ff",
+        "$description": "Battery discharging (HA energy-battery-out-color, Apple cyan). FLAG: 1.7:1 on light panel; graphics only."
+      },
+      "media-scrim": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.65)",
+        "$description": "Bottom fade behind text on photos and camera images: transparent at the top to this at the bottom edge. The one place Shimo uses a gradient, because it keeps white text readable on any picture."
+      },
+      "on-media": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Primary text and active icons on photos (over media-scrim), in both themes."
+      },
+      "on-media-muted": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.70)",
+        "$description": "Secondary text and resting icons on photos."
+      },
+      "on-media-faint": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.45)",
+        "$description": "Unimportant icons on photos (sensors that are off)."
+      },
+      "motion-glow": {
+        "$type": "color",
+        "$value": "rgba(255, 214, 10, 0.55)",
+        "$description": "Highlight on a camera or room card while motion is detected: a 2px inset edge plus a soft inner glow, fading in and out over 600ms. Same yellow as level-mid."
+      },
+      "ember-low": {
+        "$type": "color",
+        "$value": "#ff9800",
+        "$description": "Heating icon animation, calm end (the flame when heating is on)."
+      },
+      "ember-high": {
+        "$type": "color",
+        "$value": "#ff5a1f",
+        "$description": "Heating icon animation, hot end; the flame pulses between ember-low and ember-high with a soft glow."
+      },
+      "chart-1": {
+        "$type": "color",
+        "$value": "#ff9f0a",
+        "$description": "Chart series 1 (first series). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      },
+      "chart-2": {
+        "$type": "color",
+        "$value": "#7d7aff",
+        "$description": "Chart series 2 (second). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      },
+      "chart-3": {
+        "$type": "color",
+        "$value": "#64d2ff",
+        "$description": "Chart series 3 (third). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      },
+      "chart-4": {
+        "$type": "color",
+        "$value": "#bf5af2",
+        "$description": "Chart series 4 (fourth). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      },
+      "chart-5": {
+        "$type": "color",
+        "$value": "#2e7fa8",
+        "$description": "Chart series 5 (fifth). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      }
+    },
+    "shadow": {
+      "shadow-float": {
+        "$type": "shadow",
+        "$value": "0 8px 28px rgba(0, 0, 0, 0.40)",
+        "$description": "The only elevation: frost cards, the floating tab bar, dialogs (HA ha-card-box-shadow)."
+      },
+      "shadow-ring": {
+        "$type": "shadow",
+        "$value": "0 0 0 1px #27303b",
+        "$description": "1px outline that does not affect layout: opaque cards on background, selected segment."
+      },
+      "shadow-raised": {
+        "$type": "shadow",
+        "$value": "0 1px 3px rgba(0, 0, 0, 0.40)",
+        "$description": "The small lift of a selected segment inside a segmented control or period switcher. Not for cards."
+      }
+    }
+  },
+  "spacing": {
+    "space-2": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "space-4": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "space-6": {
+      "$type": "dimension",
+      "$value": "6px"
+    },
+    "space-8": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "space-10": {
+      "$type": "dimension",
+      "$value": "10px"
+    },
+    "space-12": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "space-14": {
+      "$type": "dimension",
+      "$value": "14px"
+    },
+    "space-24": {
+      "$type": "dimension",
+      "$value": "24px"
+    }
+  },
+  "radius": {
+    "radius-xs": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "radius-sm": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "radius-md": {
+      "$type": "dimension",
+      "$value": "6px"
+    },
+    "radius-lg": {
+      "$type": "dimension",
+      "$value": "10px"
+    },
+    "radius-xl": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "radius-2xl": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "radius-pill": {
+      "$type": "dimension",
+      "$value": "999px"
+    },
+    "radius-round": {
+      "$type": "dimension",
+      "$value": "50%"
+    }
+  },
+  "typography": {
+    "value": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "20px",
+        "fontWeight": 500,
+        "lineHeight": 1.2
+      }
+    },
+    "value-small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "18px",
+        "fontWeight": 500,
+        "lineHeight": 1.2
+      }
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": 600,
+        "lineHeight": 1.45
+      }
+    },
+    "stat": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "15px",
+        "fontWeight": 600,
+        "lineHeight": 1.45
+      }
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": 1.45
+      }
+    },
+    "control": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": 400,
+        "lineHeight": 1.45
+      }
+    },
+    "control-strong": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": 600,
+        "lineHeight": 1.45
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": 500,
+        "lineHeight": 1.45
+      }
+    },
+    "meta": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "12.5px",
+        "fontWeight": 400,
+        "lineHeight": 1.45
+      }
+    },
+    "heading": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": 600,
+        "lineHeight": 1.45
+      }
+    },
+    "note": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": 400,
+        "lineHeight": 1.45
+      }
+    },
+    "map-label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "11.5px",
+        "fontWeight": 400,
+        "lineHeight": 1.45
+      }
+    },
+    "tag": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "11px",
+        "fontWeight": 400,
+        "lineHeight": 1.45
+      }
+    },
+    "tab-label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "10px",
+        "fontWeight": 500,
+        "lineHeight": 1
+      }
+    }
+  }
+}

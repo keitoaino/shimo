@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 — 2026-12-02
+
+- macOS Terminal profiles `terminal/Shimo Light.terminal` and `terminal/Shimo Dark.terminal`, with the same palette as Zed's terminal.
+
 ## 1.1.0 — 2026-12-02
 
 - Zed editor theme `zed/shimo.json`: Shimo Light and Shimo Dark, laid out like VS Code.

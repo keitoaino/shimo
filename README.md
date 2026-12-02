@@ -50,6 +50,10 @@ Copy `homeassistant/shimo.yaml` to `/config/themes/`, make sure `configuration.y
 
 Copy `zed/shimo.json` to `~/.config/zed/themes/`, then pick **Shimo Light** or **Shimo Dark** with `theme selector: toggle`.
 
+### macOS Terminal
+
+Double-click `terminal/Shimo Light.terminal` or `terminal/Shimo Dark.terminal` to import it, then make it the default in Terminal › Settings › Profiles.
+
 ## What's inside
 
 | Path | What |
@@ -62,6 +66,7 @@ Copy `zed/shimo.json` to `~/.config/zed/themes/`, then pick **Shimo Light** or *
 | `Sources/Shimo/Shimo.swift` | Generated: the Swift package. |
 | `homeassistant/shimo.yaml` | Generated: the Home Assistant theme. |
 | `zed/shimo.json` | Generated: the Zed editor theme (light and dark). |
+| `terminal/*.terminal` | Generated: macOS Terminal profiles (light and dark). |
 | `dist/tokens.dtcg.json` | Generated: W3C design-token format. |
 | `icons/svg/` | Generated: one SVG per icon, `currentColor`. |
 | `docs/` | Brand book, integration guide, chart rules, one guide per component. |

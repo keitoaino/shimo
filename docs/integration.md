@@ -1,6 +1,6 @@
 # Integration
 
-One source, five outputs. `src/tokens.json` is the only place a value changes; `npm run build` (plain Node, no dependencies) regenerates everything:
+One source, six outputs. `src/tokens.json` is the only place a value changes; `npm run build` (plain Node, no dependencies) regenerates everything:
 
 ```
 src/tokens.json + src/components.css + icons/icons.json
@@ -9,6 +9,7 @@ src/tokens.json + src/components.css + icons/icons.json
         ├── Sources/Shimo/Shimo.swift   → iOS, macOS and watchOS (Swift package)
         ├── homeassistant/shimo.yaml    → Home Assistant theme
         ├── zed/shimo.json              → Zed editor theme
+        ├── terminal/*.terminal         → macOS Terminal profiles
         ├── dist/tokens.dtcg.json       → Style Dictionary / Tokens Studio / Figma
         └── icons/svg/*.svg             → the icon set
 ```
@@ -45,6 +46,14 @@ The Companion app on iPhone, iPad and Mac is a web view, so one theme covers bot
 2. Pick the theme with `theme selector: toggle`, or follow the system in `settings.json`: `"theme": { "mode": "system", "light": "Shimo Light", "dark": "Shimo Dark" }`.
 3. Syntax colors come from the `code-*` tokens; comments are `muted` in italic. Every one is 4.8:1 or better on both surfaces.
 
+## macOS Terminal
+
+`terminal/Shimo Light.terminal` and `terminal/Shimo Dark.terminal` are Terminal profiles with the same colors as Zed's built-in terminal: `panel` behind `ink` text, a `tint` cursor, `tint-wash` selection, and ANSI colors from the status and `code-*` tokens.
+
+1. Double-click a profile to import it. Terminal opens a window with it.
+2. Terminal › Settings › Profiles: select it and click **Default**.
+3. Terminal can't switch profiles with the system appearance, so pick the one that matches the appearance you use most. Re-import after `npm run build` to pick up changes.
+
 ## iOS and macOS (SwiftUI)
 
 1. Xcode › File › Add Package Dependencies › `https://github.com/keitoaino/shimo`, rule "Up to Next Major" from 1.0.0, then `import Shimo`. Works on iOS 17+, macOS 14+ and watchOS 10+; the system glass needs the iOS/macOS 26 SDK (older Xcode builds fall back to material).
@@ -70,7 +79,7 @@ The Companion app on iPhone, iPad and Mac is a web view, so one theme covers bot
 ## Future apps
 
 - **Web, any framework:** link `shimo.css`.
-- **Android / Flutter / anything else:** start from `tokens.dtcg.json` with Style Dictionary, or add a small builder function to `generate.mjs` next to the existing five.
+- **Android / Flutter / anything else:** start from `tokens.dtcg.json` with Style Dictionary, or add a small builder function to `generate.mjs` next to the existing six.
 - **New token:** add it to `tokens.json` here (with a usage note), regenerate, copy the outputs. Never add a value straight into an app.
 
 ## Versioning

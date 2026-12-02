@@ -466,6 +466,33 @@ ${themes.map((theme) => `      ${theme}:\n${mode(theme)}`).join('\n')}
 `;
 }
 
+// ---------- Terminal palette, shared by the Zed terminal and macOS Terminal ----------
+const colorToken = (tokenName, theme) => valueFor(tokens.color.tokens.find((token) => token.name === tokenName), theme);
+const ANSI_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
+function terminalPalette(theme) {
+  const ansiTokens = { red: 'alert', green: 'live', yellow: 'warning', blue: 'tint', magenta: 'code-keyword', cyan: 'code-type' };
+  const ansi = {
+    // black and white are fixed across themes, as terminals expect; programs pick them knowing the background.
+    black: colorToken('ink', 'light'),
+    bright_black: colorToken('muted', theme),
+    white: colorToken('line', 'light'),
+    bright_white: colorToken('panel', 'light'),
+  };
+  for (const [name, tokenName] of Object.entries(ansiTokens)) {
+    ansi[name] = colorToken(tokenName, theme);
+    // Brighter ANSI colors are the dark theme's values in both themes, the way terminals expect "bright".
+    ansi[`bright_${name}`] = colorToken(tokenName, 'dark');
+  }
+  return {
+    background: colorToken('panel', theme),
+    foreground: colorToken('ink', theme),
+    dimForeground: colorToken('muted', theme),
+    cursor: colorToken('tint', theme),
+    selection: colorToken('tint-wash', theme),
+    ansi,
+  };
+}
+
 // ---------- Zed editor theme ----------
 // Laid out like VS Code: the editor on panel, the chrome (tabs, sidebars, status bar) on background.
 // Zed only takes hex, so rgba tokens become #rrggbbaa.
@@ -481,16 +508,14 @@ function buildZed() {
   };
   const transparent = '#00000000';
   const buildTheme = (theme) => {
-    const color = (tokenName) => hex(valueFor(tokens.color.tokens.find((token) => token.name === tokenName), theme));
+    const color = (tokenName) => hex(colorToken(tokenName, theme));
     const status = (key, tokenName, washName) => ({
       [key]: color(tokenName),
       [`${key}.background`]: color(washName),
       [`${key}.border`]: color(tokenName),
     });
     const syntax = (tokenName, style = {}) => ({ color: color(tokenName), ...style });
-    // Brighter ANSI colors are the dark theme's values in both themes, the way terminals expect "bright".
-    const bright = (tokenName) => hex(valueFor(tokens.color.tokens.find((token) => token.name === tokenName), 'dark'));
-    const ansi = { black: 'ink', red: 'alert', green: 'live', yellow: 'warning', blue: 'tint', magenta: 'code-keyword', cyan: 'code-type' };
+    const terminal = terminalPalette(theme);
     return {
       name: `${tokens.name} ${tokens.color.themes.find((candidate) => candidate.id === theme).name}`,
       appearance: theme,
@@ -563,21 +588,17 @@ function buildZed() {
         'editor.document_highlight.write_background': color('fill-strong'),
         'editor.document_highlight.bracket_background': color('tint-wash'),
         'link_text.hover': color('tint'),
-        'terminal.background': color('panel'),
-        'terminal.ansi.background': color('panel'),
-        'terminal.foreground': color('ink'),
-        'terminal.bright_foreground': color('ink'),
-        'terminal.dim_foreground': color('muted'),
+        'terminal.background': hex(terminal.background),
+        'terminal.ansi.background': hex(terminal.background),
+        'terminal.foreground': hex(terminal.foreground),
+        'terminal.bright_foreground': hex(terminal.foreground),
+        'terminal.dim_foreground': hex(terminal.dimForeground),
         ...Object.fromEntries(
-          Object.entries(ansi).flatMap(([name, tokenName]) => [
-            [`terminal.ansi.${name}`, color(tokenName)],
-            [`terminal.ansi.bright_${name}`, bright(tokenName)],
+          ANSI_NAMES.flatMap((name) => [
+            [`terminal.ansi.${name}`, hex(terminal.ansi[name])],
+            [`terminal.ansi.bright_${name}`, hex(terminal.ansi[`bright_${name}`])],
           ]),
         ),
-        'terminal.ansi.black': hex(valueFor(tokens.color.tokens.find((token) => token.name === 'ink'), 'light')),
-        'terminal.ansi.bright_black': color('muted'),
-        'terminal.ansi.white': hex(valueFor(tokens.color.tokens.find((token) => token.name === 'line'), 'light')),
-        'terminal.ansi.bright_white': '#ffffff',
         ...status('error', 'alert', 'alert-wash'),
         ...status('warning', 'warning', 'warning-wash'),
         ...status('success', 'live', 'live-wash'),
@@ -651,6 +672,62 @@ function buildZed() {
   return JSON.stringify(result, null, 2) + '\n';
 }
 
+// ---------- macOS Terminal profiles ----------
+// A .terminal file is a plist whose colors are NSColor objects archived with NSKeyedArchiver.
+// Archived here as XML: sRGB components (NSColorSpace 1 with a custom color space whose NSID 7 is sRGB),
+// the shape NSKeyedArchiver itself writes for NSColor(srgbRed:green:blue:alpha:).
+function buildTerminalProfile(theme) {
+  const uid = (number) => `<dict><key>CF$UID</key><integer>${number}</integer></dict>`;
+  const base64 = (text) => Buffer.from(text, 'utf8').toString('base64');
+  const archivedColor = (value) => {
+    const [red, green, blue, alpha] = parseColor(value);
+    const components = [red / 255, green / 255, blue / 255, alpha].map((number) => Number(number.toFixed(6))).join(' ');
+    const archive = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>$archiver</key><string>NSKeyedArchiver</string>
+<key>$version</key><integer>100000</integer>
+<key>$top</key><dict><key>root</key>${uid(1)}</dict>
+<key>$objects</key><array>
+<string>$null</string>
+<dict><key>$class</key>${uid(4)}<key>NSColorSpace</key><integer>1</integer><key>NSComponents</key><data>${base64(components)}</data><key>NSCustomColorSpace</key>${uid(2)}<key>NSRGB</key><data>${base64(`${components}\0`)}</data></dict>
+<dict><key>$class</key>${uid(3)}<key>NSID</key><integer>7</integer></dict>
+<dict><key>$classname</key><string>NSColorSpace</string><key>$classes</key><array><string>NSColorSpace</string><string>NSObject</string></array></dict>
+<dict><key>$classname</key><string>NSColor</string><key>$classes</key><array><string>NSColor</string><string>NSObject</string></array></dict>
+</array>
+</dict></plist>
+`;
+    return `<data>${base64(archive)}</data>`;
+  };
+  const terminal = terminalPalette(theme);
+  const ansiKey = (name) => `ANSI${name.split('_').map((word) => word[0].toUpperCase() + word.slice(1)).join('')}Color`;
+  const colors = {
+    BackgroundColor: terminal.background,
+    TextColor: terminal.foreground,
+    TextBoldColor: terminal.foreground,
+    CursorColor: terminal.cursor,
+    SelectionColor: terminal.selection,
+    ...Object.fromEntries(Object.entries(terminal.ansi).map(([name, value]) => [ansiKey(name), value])),
+  };
+  const name = `${tokens.name} ${tokens.color.themes.find((candidate) => candidate.id === theme).name}`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+${Object.entries(colors)
+  .map(([key, value]) => `\t<key>${key}</key>\n\t${archivedColor(value)}`)
+  .join('\n')}
+\t<key>ProfileCurrentVersion</key>
+\t<real>2.07</real>
+\t<key>name</key>
+\t<string>${name}</string>
+\t<key>type</key>
+\t<string>Window Settings</string>
+</dict>
+</plist>
+`;
+}
+
 // ---------- DTCG (W3C design tokens) for Style Dictionary, Tokens Studio, Figma ----------
 function buildDtcg() {
   const result = { $description: `${tokens.name}, generated from tokens.json` };
@@ -679,6 +756,9 @@ const outputs = {
   'Sources/Shimo/Shimo.swift': buildSwift(),
   'homeassistant/shimo.yaml': buildHomeAssistant(),
   'zed/shimo.json': buildZed(),
+  ...Object.fromEntries(
+    tokens.color.themes.map((theme) => [`terminal/${tokens.name} ${theme.name}.terminal`, buildTerminalProfile(theme.id)]),
+  ),
   'dist/tokens.dtcg.json': buildDtcg(),
 };
 const iconsPath = path.join(repoRoot, 'icons/icons.json');

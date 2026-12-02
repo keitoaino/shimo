@@ -466,6 +466,191 @@ ${themes.map((theme) => `      ${theme}:\n${mode(theme)}`).join('\n')}
 `;
 }
 
+// ---------- Zed editor theme ----------
+// Laid out like VS Code: the editor on panel, the chrome (tabs, sidebars, status bar) on background.
+// Zed only takes hex, so rgba tokens become #rrggbbaa.
+function buildZed() {
+  const hex = (value) => {
+    const [red, green, blue, alpha] = parseColor(value);
+    const pair = (number) => Math.round(number).toString(16).padStart(2, '0');
+    return `#${pair(red)}${pair(green)}${pair(blue)}${alpha < 1 ? pair(alpha * 255) : ''}`;
+  };
+  const withAlpha = (value, alpha) => {
+    const [red, green, blue] = parseColor(value);
+    return hex(`rgba(${red}, ${green}, ${blue}, ${alpha})`);
+  };
+  const transparent = '#00000000';
+  const buildTheme = (theme) => {
+    const color = (tokenName) => hex(valueFor(tokens.color.tokens.find((token) => token.name === tokenName), theme));
+    const status = (key, tokenName, washName) => ({
+      [key]: color(tokenName),
+      [`${key}.background`]: color(washName),
+      [`${key}.border`]: color(tokenName),
+    });
+    const syntax = (tokenName, style = {}) => ({ color: color(tokenName), ...style });
+    // Brighter ANSI colors are the dark theme's values in both themes, the way terminals expect "bright".
+    const bright = (tokenName) => hex(valueFor(tokens.color.tokens.find((token) => token.name === tokenName), 'dark'));
+    const ansi = { black: 'ink', red: 'alert', green: 'live', yellow: 'warning', blue: 'tint', magenta: 'code-keyword', cyan: 'code-type' };
+    return {
+      name: `${tokens.name} ${tokens.color.themes.find((candidate) => candidate.id === theme).name}`,
+      appearance: theme,
+      style: {
+        background: color('background'),
+        border: color('line'),
+        'border.variant': color('frost-line'),
+        'border.focused': color('tint'),
+        'border.selected': color('tint'),
+        'border.transparent': transparent,
+        'border.disabled': color('frost-line'),
+        'elevated_surface.background': color('panel'),
+        'surface.background': color('background'),
+        'element.background': color('fill'),
+        'element.hover': color('fill'),
+        'element.active': color('fill-strong'),
+        'element.selected': color('fill-strong'),
+        'element.disabled': color('fill'),
+        'drop_target.background': color('tint-wash'),
+        'ghost_element.background': transparent,
+        'ghost_element.hover': color('fill'),
+        'ghost_element.active': color('fill-strong'),
+        'ghost_element.selected': color('tint-wash'),
+        'ghost_element.disabled': transparent,
+        text: color('ink'),
+        'text.muted': color('muted'),
+        'text.placeholder': color('disabled'),
+        'text.disabled': color('disabled'),
+        'text.accent': color('tint'),
+        icon: color('muted'),
+        'icon.muted': color('muted'),
+        'icon.disabled': color('disabled'),
+        'icon.placeholder': color('disabled'),
+        'icon.accent': color('tint'),
+        'status_bar.background': color('background'),
+        'title_bar.background': color('background'),
+        'title_bar.inactive_background': color('background'),
+        'toolbar.background': color('panel'),
+        'tab_bar.background': color('background'),
+        'tab.inactive_background': color('background'),
+        'tab.active_background': color('panel'),
+        'search.match_background': color('warning-wash'),
+        'panel.background': color('background'),
+        'panel.focused_border': transparent,
+        'panel.indent_guide': color('line'),
+        'panel.indent_guide_active': color('fill-strong'),
+        'panel.indent_guide_hover': color('fill-strong'),
+        'pane.focused_border': transparent,
+        'pane_group.border': color('line'),
+        'scrollbar.thumb.background': color('fill-strong'),
+        'scrollbar.thumb.hover_background': color('idle'),
+        'scrollbar.thumb.border': transparent,
+        'scrollbar.track.background': transparent,
+        'scrollbar.track.border': transparent,
+        'editor.foreground': color('ink'),
+        'editor.background': color('panel'),
+        'editor.gutter.background': color('panel'),
+        'editor.subheader.background': color('background'),
+        // Half of fill: the full fill is too heavy behind every line the cursor sits on.
+        'editor.active_line.background': withAlpha(valueFor(tokens.color.tokens.find((token) => token.name === 'fill'), theme), 0.06),
+        'editor.highlighted_line.background': color('tint-wash'),
+        'editor.line_number': color('disabled'),
+        'editor.active_line_number': color('ink'),
+        'editor.invisible': color('disabled'),
+        'editor.wrap_guide': color('line'),
+        'editor.active_wrap_guide': color('fill-strong'),
+        'editor.indent_guide': color('line'),
+        'editor.indent_guide_active': color('fill-strong'),
+        'editor.document_highlight.read_background': color('fill'),
+        'editor.document_highlight.write_background': color('fill-strong'),
+        'editor.document_highlight.bracket_background': color('tint-wash'),
+        'link_text.hover': color('tint'),
+        'terminal.background': color('panel'),
+        'terminal.ansi.background': color('panel'),
+        'terminal.foreground': color('ink'),
+        'terminal.bright_foreground': color('ink'),
+        'terminal.dim_foreground': color('muted'),
+        ...Object.fromEntries(
+          Object.entries(ansi).flatMap(([name, tokenName]) => [
+            [`terminal.ansi.${name}`, color(tokenName)],
+            [`terminal.ansi.bright_${name}`, bright(tokenName)],
+          ]),
+        ),
+        'terminal.ansi.black': hex(valueFor(tokens.color.tokens.find((token) => token.name === 'ink'), 'light')),
+        'terminal.ansi.bright_black': color('muted'),
+        'terminal.ansi.white': hex(valueFor(tokens.color.tokens.find((token) => token.name === 'line'), 'light')),
+        'terminal.ansi.bright_white': '#ffffff',
+        ...status('error', 'alert', 'alert-wash'),
+        ...status('warning', 'warning', 'warning-wash'),
+        ...status('success', 'live', 'live-wash'),
+        ...status('info', 'tint', 'tint-wash'),
+        ...status('hint', 'muted', 'fill'),
+        ...status('created', 'live', 'live-wash'),
+        ...status('deleted', 'alert', 'alert-wash'),
+        ...status('modified', 'tint', 'tint-wash'),
+        ...status('renamed', 'tint', 'tint-wash'),
+        ...status('conflict', 'warning', 'warning-wash'),
+        ...status('hidden', 'disabled', 'fill'),
+        ...status('ignored', 'disabled', 'fill'),
+        ...status('predictive', 'muted', 'fill'),
+        ...status('unreachable', 'muted', 'fill'),
+        accents: ['tint', 'code-keyword', 'code-type', 'code-number', 'code-tag'].map(color),
+        players: ['tint', 'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'].map((tokenName) => ({
+          cursor: color(tokenName),
+          background: color(tokenName),
+          selection: withAlpha(valueFor(tokens.color.tokens.find((token) => token.name === tokenName), theme), 0.2),
+        })),
+        syntax: {
+          attribute: syntax('code-number'),
+          boolean: syntax('code-number'),
+          comment: syntax('code-comment', { font_style: 'italic' }),
+          'comment.doc': syntax('code-comment', { font_style: 'italic' }),
+          constant: syntax('code-number'),
+          constructor: syntax('code-type'),
+          embedded: syntax('ink'),
+          emphasis: syntax('ink', { font_style: 'italic' }),
+          'emphasis.strong': syntax('ink', { font_weight: 700 }),
+          enum: syntax('code-type'),
+          function: syntax('code-function'),
+          hint: syntax('muted'),
+          keyword: syntax('code-keyword'),
+          label: syntax('code-property'),
+          link_text: syntax('tint'),
+          link_uri: syntax('tint'),
+          number: syntax('code-number'),
+          operator: syntax('ink'),
+          predictive: syntax('muted', { font_style: 'italic' }),
+          preproc: syntax('code-keyword'),
+          primary: syntax('ink'),
+          property: syntax('code-property'),
+          punctuation: syntax('muted'),
+          'punctuation.bracket': syntax('muted'),
+          'punctuation.delimiter': syntax('muted'),
+          'punctuation.list_marker': syntax('muted'),
+          'punctuation.special': syntax('code-tag'),
+          string: syntax('code-string'),
+          'string.escape': syntax('code-tag'),
+          'string.regex': syntax('code-tag'),
+          'string.special': syntax('code-tag'),
+          'string.special.symbol': syntax('code-number'),
+          tag: syntax('code-tag'),
+          'text.literal': syntax('code-string'),
+          title: syntax('ink', { font_weight: 700 }),
+          type: syntax('code-type'),
+          variable: syntax('ink'),
+          'variable.special': syntax('code-keyword'),
+          variant: syntax('code-type'),
+        },
+      },
+    };
+  };
+  const result = {
+    $schema: 'https://zed.dev/schema/themes/v0.2.0.json',
+    name: tokens.name,
+    author: tokens.name,
+    themes: themes.map(buildTheme),
+  };
+  return JSON.stringify(result, null, 2) + '\n';
+}
+
 // ---------- DTCG (W3C design tokens) for Style Dictionary, Tokens Studio, Figma ----------
 function buildDtcg() {
   const result = { $description: `${tokens.name}, generated from tokens.json` };
@@ -493,6 +678,7 @@ const outputs = {
   'dist/shimo.css': buildCss(),
   'Sources/Shimo/Shimo.swift': buildSwift(),
   'homeassistant/shimo.yaml': buildHomeAssistant(),
+  'zed/shimo.json': buildZed(),
   'dist/tokens.dtcg.json': buildDtcg(),
 };
 const iconsPath = path.join(repoRoot, 'icons/icons.json');

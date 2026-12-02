@@ -251,6 +251,46 @@
         "$type": "color",
         "$value": "#2e7fa8",
         "$description": "Chart series 5 (fifth). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      },
+      "code-keyword": {
+        "$type": "color",
+        "$value": "#a23bc4",
+        "$description": "Syntax highlighting (editor themes, code blocks): keywords, preprocessor directives, self/this. Every code-* color is 4.8:1 or better on panel and background in its theme."
+      },
+      "code-function": {
+        "$type": "color",
+        "$value": "#0062cc",
+        "$description": "Syntax highlighting: function and method names. Tint darkened in light and lightened in dark, so it passes as text."
+      },
+      "code-type": {
+        "$type": "color",
+        "$value": "#0b7285",
+        "$description": "Syntax highlighting: types, classes, constructors, enum variants."
+      },
+      "code-string": {
+        "$type": "color",
+        "$value": "#237a36",
+        "$description": "Syntax highlighting: strings and literal text."
+      },
+      "code-number": {
+        "$type": "color",
+        "$value": "#a35300",
+        "$description": "Syntax highlighting: numbers, booleans, constants, attributes."
+      },
+      "code-property": {
+        "$type": "color",
+        "$value": "#5250cf",
+        "$description": "Syntax highlighting: object properties, fields, labels."
+      },
+      "code-tag": {
+        "$type": "color",
+        "$value": "#c2255c",
+        "$description": "Syntax highlighting: markup tags, string escapes, regular expressions."
+      },
+      "code-comment": {
+        "$type": "color",
+        "$value": "#66717f",
+        "$description": "Syntax highlighting: comments, drawn italic."
       }
     },
     "shadow": {
@@ -522,6 +562,46 @@
         "$type": "color",
         "$value": "#2e7fa8",
         "$description": "Chart series 5 (fifth). Fixed order, never cycled: checked for color-blind separation between neighbours in exactly this order. Single-series charts use tint instead."
+      },
+      "code-keyword": {
+        "$type": "color",
+        "$value": "#d58cff",
+        "$description": "Syntax highlighting (editor themes, code blocks): keywords, preprocessor directives, self/this. Every code-* color is 4.8:1 or better on panel and background in its theme."
+      },
+      "code-function": {
+        "$type": "color",
+        "$value": "#5cadff",
+        "$description": "Syntax highlighting: function and method names. Tint darkened in light and lightened in dark, so it passes as text."
+      },
+      "code-type": {
+        "$type": "color",
+        "$value": "#64d2ff",
+        "$description": "Syntax highlighting: types, classes, constructors, enum variants."
+      },
+      "code-string": {
+        "$type": "color",
+        "$value": "#7fdc8f",
+        "$description": "Syntax highlighting: strings and literal text."
+      },
+      "code-number": {
+        "$type": "color",
+        "$value": "#ffa94d",
+        "$description": "Syntax highlighting: numbers, booleans, constants, attributes."
+      },
+      "code-property": {
+        "$type": "color",
+        "$value": "#a9a7ff",
+        "$description": "Syntax highlighting: object properties, fields, labels."
+      },
+      "code-tag": {
+        "$type": "color",
+        "$value": "#f783ac",
+        "$description": "Syntax highlighting: markup tags, string escapes, regular expressions."
+      },
+      "code-comment": {
+        "$type": "color",
+        "$value": "#97a3b1",
+        "$description": "Syntax highlighting: comments, drawn italic."
       }
     },
     "shadow": {

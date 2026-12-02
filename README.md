@@ -46,6 +46,10 @@ Text("24.3 °C")
 
 Copy `homeassistant/shimo.yaml` to `/config/themes/`, make sure `configuration.yaml` has `frontend: themes: !include_dir_merge_named themes`, call `frontend.reload_themes` and pick **Shimo** in your profile. The floating tab bar needs [card-mod](https://github.com/thomasloven/lovelace-card-mod).
 
+### Zed
+
+Copy `zed/shimo.json` to `~/.config/zed/themes/`, then pick **Shimo Light** or **Shimo Dark** with `theme selector: toggle`.
+
 ## What's inside
 
 | Path | What |
@@ -57,6 +61,7 @@ Copy `homeassistant/shimo.yaml` to `/config/themes/`, make sure `configuration.y
 | `dist/shimo.css` | Generated: tokens as `--sh-*` + every component class. |
 | `Sources/Shimo/Shimo.swift` | Generated: the Swift package. |
 | `homeassistant/shimo.yaml` | Generated: the Home Assistant theme. |
+| `zed/shimo.json` | Generated: the Zed editor theme (light and dark). |
 | `dist/tokens.dtcg.json` | Generated: W3C design-token format. |
 | `icons/svg/` | Generated: one SVG per icon, `currentColor`. |
 | `docs/` | Brand book, integration guide, chart rules, one guide per component. |

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 — 2026-12-02
+
+- Zed editor theme `zed/shimo.json`: Shimo Light and Shimo Dark, laid out like VS Code.
+- Syntax highlighting tokens: `code-keyword`, `code-function`, `code-type`, `code-string`, `code-number`, `code-property`, `code-tag`, `code-comment`, each 4.8:1 or better on `panel` and `background`.
+
 ## 1.0.0 — 2026-11-29
 
 First release.

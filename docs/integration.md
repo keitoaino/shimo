@@ -1,6 +1,6 @@
 # Integration
 
-One source, four outputs. `src/tokens.json` is the only place a value changes; `npm run build` (plain Node, no dependencies) regenerates everything:
+One source, five outputs. `src/tokens.json` is the only place a value changes; `npm run build` (plain Node, no dependencies) regenerates everything:
 
 ```
 src/tokens.json + src/components.css + icons/icons.json
@@ -8,6 +8,7 @@ src/tokens.json + src/components.css + icons/icons.json
         ├── dist/shimo.css              → web apps, Home Assistant custom cards
         ├── Sources/Shimo/Shimo.swift   → iOS, macOS and watchOS (Swift package)
         ├── homeassistant/shimo.yaml    → Home Assistant theme
+        ├── zed/shimo.json              → Zed editor theme
         ├── dist/tokens.dtcg.json       → Style Dictionary / Tokens Studio / Figma
         └── icons/svg/*.svg             → the icon set
 ```
@@ -36,6 +37,14 @@ The Companion app on iPhone, iPad and Mac is a web view, so one theme covers bot
 6. Custom cards: use `var(--sh-*)` instead of literals, for example `var(--sh-fill)` for neutral tracks, `var(--sh-level-low|mid|high)` for level bars, `var(--sh-switch-on)` for on states, `var(--sh-animation-duration)` and `var(--sh-animation-easing)` for rings and bars.
 7. Web classes inside a custom card's shadow root: copy `dist/shimo.css` to `/config/www/` and `@import "/local/shimo.css";`.
 
+## Zed
+
+`zed/shimo.json` holds **Shimo Light** and **Shimo Dark**, laid out like VS Code: the editor and terminal on `panel`, tabs, sidebars, title bar and status bar on `background`, selection and focus in `tint`.
+
+1. Copy `zed/shimo.json` to `~/.config/zed/themes/` (or symlink it, then `git pull` to update). Zed reloads the folder on its own.
+2. Pick the theme with `theme selector: toggle`, or follow the system in `settings.json`: `"theme": { "mode": "system", "light": "Shimo Light", "dark": "Shimo Dark" }`.
+3. Syntax colors come from the `code-*` tokens; comments are `muted` in italic. Every one is 4.8:1 or better on both surfaces.
+
 ## iOS and macOS (SwiftUI)
 
 1. Xcode › File › Add Package Dependencies › `https://github.com/keitoaino/shimo`, rule "Up to Next Major" from 1.0.0, then `import Shimo`. Works on iOS 17+, macOS 14+ and watchOS 10+; the system glass needs the iOS/macOS 26 SDK (older Xcode builds fall back to material).
@@ -61,7 +70,7 @@ The Companion app on iPhone, iPad and Mac is a web view, so one theme covers bot
 ## Future apps
 
 - **Web, any framework:** link `shimo.css`.
-- **Android / Flutter / anything else:** start from `tokens.dtcg.json` with Style Dictionary, or add a small builder function to `generate.mjs` next to the existing four.
+- **Android / Flutter / anything else:** start from `tokens.dtcg.json` with Style Dictionary, or add a small builder function to `generate.mjs` next to the existing five.
 - **New token:** add it to `tokens.json` here (with a usage note), regenerate, copy the outputs. Never add a value straight into an app.
 
 ## Versioning

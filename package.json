@@ -1,6 +1,6 @@
 {
   "name": "shimo-design",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shimo design system: tokens, CSS components, icons, a Swift package and a Home Assistant theme from one source.",
   "license": "MIT",
   "type": "module",

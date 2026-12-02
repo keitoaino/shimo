@@ -133,6 +133,22 @@ public enum Shimo {
         public static let chart4 = Shimo.dynamic(light: .init(191, 90, 242, 1), dark: .init(191, 90, 242, 1))
         /// Chart series 5 (fifth).
         public static let chart5 = Shimo.dynamic(light: .init(46, 127, 168, 1), dark: .init(46, 127, 168, 1))
+        /// Syntax highlighting (editor themes, code blocks): keywords, preprocessor directives, self/this.
+        public static let codeKeyword = Shimo.dynamic(light: .init(162, 59, 196, 1), dark: .init(213, 140, 255, 1))
+        /// Syntax highlighting: function and method names.
+        public static let codeFunction = Shimo.dynamic(light: .init(0, 98, 204, 1), dark: .init(92, 173, 255, 1))
+        /// Syntax highlighting: types, classes, constructors, enum variants.
+        public static let codeType = Shimo.dynamic(light: .init(11, 114, 133, 1), dark: .init(100, 210, 255, 1))
+        /// Syntax highlighting: strings and literal text.
+        public static let codeString = Shimo.dynamic(light: .init(35, 122, 54, 1), dark: .init(127, 220, 143, 1))
+        /// Syntax highlighting: numbers, booleans, constants, attributes.
+        public static let codeNumber = Shimo.dynamic(light: .init(163, 83, 0, 1), dark: .init(255, 169, 77, 1))
+        /// Syntax highlighting: object properties, fields, labels.
+        public static let codeProperty = Shimo.dynamic(light: .init(82, 80, 207, 1), dark: .init(169, 167, 255, 1))
+        /// Syntax highlighting: markup tags, string escapes, regular expressions.
+        public static let codeTag = Shimo.dynamic(light: .init(194, 37, 92, 1), dark: .init(247, 131, 172, 1))
+        /// Syntax highlighting: comments, drawn italic.
+        public static let codeComment = Shimo.dynamic(light: .init(102, 113, 127, 1), dark: .init(151, 163, 177, 1))
     }
 
     public enum Spacing {
